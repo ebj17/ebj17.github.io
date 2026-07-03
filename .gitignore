@@ -1,0 +1,9 @@
+# Jekyll build output — regenerated on every build, must not be committed
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Ruby / Bundler
+vendor/
+.bundle/
