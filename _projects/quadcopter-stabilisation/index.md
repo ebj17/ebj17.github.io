@@ -4,7 +4,7 @@ order: 7
 
 # ── TITLE & DESCRIPTION ──────────────────────────────────────────────────────
 title: LQI Control and Kalman Filter Design for Autonomous Quadcopter Hover   # h1 shown at the top of the page
-description: Designed and implemented a full-stack UAV control system for a custom-built quadcopter — from nonlinear dynamics modelling and LQ-optimal controller synthesis to Kalman filter-based sensor fusion and real-time deployment on a BeagleBone Blue embedded platform. The LQI controller eliminated steady-state hover error in simulation; physical gimbal testing validated sensor fusion performance but full autonomous hover could not be completed within the project timeline due to component delays and ESC calibration challenges.
+description: Designed and implemented a full-stack UAV control system for a custom-built quadcopter, from nonlinear dynamics modelling and LQ-optimal controller synthesis to Kalman filter-based sensor fusion and real-time deployment on a BeagleBone Blue embedded platform. The LQI controller eliminated steady-state hover error in simulation; physical gimbal testing validated sensor fusion performance but full autonomous hover could not be completed within the project timeline due to component delays and ESC calibration challenges.
 # ↑ paragraph shown under "Project Overview"
 
 # ── SKILLS ───────────────────────────────────────────────────────────────────

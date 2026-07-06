@@ -41,7 +41,7 @@ outcomes:                      # green box — key results and achievements
   - Validated the algorithm across multiple simulated obstacle configurations.
 
 technical:                     # red box — technologies, methods, and implementation details
-  - STOMP implemented in MATLAB — stochastic rollouts used to explore trajectory space and minimise a cost function.
+  - STOMP implemented in MATLAB, with stochastic rollouts used to explore trajectory space and minimise a cost function.
   - Forward kinematics computed using the Product of Exponentials (PoE) formulation for full kinematic chain modelling.
   - Cost function balancing path smoothness, joint limit avoidance, collision penalty, and orientation constraints.
   - Obstacle avoidance handled through signed-distance field evaluation at each trajectory waypoint.
