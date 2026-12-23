@@ -21,13 +21,14 @@ skills:                        # pill tags shown under "Skills Used" — add or 
 
 # ── IMAGES ───────────────────────────────────────────────────────────────────
 main-image: /preview.png       # banner image at the top of the page (crop ratio 3:1)
-images_in_column: 3            # optional: how many gallery images appear in the right column (rest flow below)
+images_in_column: 4            # optional: how many gallery images appear in the right column (rest flow below)
 images_below_per_row: 1        # optional: columns in the below grid (default 2)
 image_scales:                  # optional: width per gallery image in order (100% = fill container)
   - 100%                       # gallery-1: detections and masks
   - 65%                        # gallery-2: top-down trajectory
   - 100%                       # gallery-3: uncertainty during the simulated occlusion
-  - 100%                       # gallery-4: template matching comparison
+  - 100%                       # gallery-4: 3D map of the scene and trajectory
+  - 100%                       # gallery-5: template matching comparison
 
 # ── SPEC BOXES ───────────────────────────────────────────────────────────────
 objectives:                    # yellow box — what you set out to do
@@ -52,6 +53,7 @@ limitations:                   # blue box — known constraints and future direc
   - There is no ground truth trajectory, so the occlusion error is measured against stereo measurements and not the true robot position.
   - The constant-velocity model continues in a straight line while the robot turns, so the error grows quickly when measurements are missing in a bend.
   - At long range the disparity is only a few pixels, which makes the depth measurements visibly quantised.
+  - The camera looks slightly downwards and the 3D map is not corrected for this, so heights drift with distance.
   - Background subtraction requires a static camera and assumes the robot is the largest moving object.
   - "Next steps: a turn-rate motion model and a learned detector that does not depend on a static background."
 
@@ -60,11 +62,32 @@ limitations:                   # blue box — known constraints and future direc
 # this project folder — they appear automatically in order, no edits needed here.
 ---
 
+## From Stereo Images to 3D
+
+<div style="display: flex; flex-wrap: wrap; gap: 2%; row-gap: 20px; margin: 1em 0;">
+<figure style="width: 100%; margin: 0;"><img src="/_projects/stereo-robot-tracking/rectified-pair.png" alt="Rectified stereo pair. Matching points lie on the same image row." style="width: 100%;"><figcaption style="font-size: 14px;">Rectified stereo pair. Matching points lie on the same image row.</figcaption></figure>
+<figure style="width: 100%; margin: 0;"><img src="/_projects/stereo-robot-tracking/disparity.png" alt="Left image and StereoBM disparity. Closer surfaces have a larger disparity." style="width: 100%;"><figcaption style="font-size: 14px;">Left image and StereoBM disparity. Closer surfaces have a larger disparity.</figcaption></figure>
+<figure style="width: 55%; margin: 0;"><img src="/_projects/stereo-robot-tracking/background-model.png" alt="Empty scene from the median of 50 frames." style="width: 100%;"><figcaption style="font-size: 14px;">Empty scene from the median of 50 frames.</figcaption></figure>
+<figure style="width: 40%; margin: 0;"><img src="/_projects/stereo-robot-tracking/pointcloud-topdown.png" alt="Top-down view of the reconstructed scene." style="width: 100%;"><figcaption style="font-size: 14px;">Top-down view of the reconstructed scene.</figcaption></figure>
+</div>
+
+## Tracking the Loop
+
+<div style="display: flex; flex-wrap: wrap; gap: 2%; row-gap: 20px; margin: 1em 0;">
+<figure style="width: 62%; margin: 0;"><img src="/_projects/stereo-robot-tracking/tracking-over-time.png" alt="Sideways position and depth for every frame, measured and filtered." style="width: 100%;"><figcaption style="font-size: 14px;">Sideways position and depth for every frame, measured and filtered.</figcaption></figure>
+<figure style="width: 34%; margin: 0;"><img src="/_projects/stereo-robot-tracking/occlusion-topdown.png" alt="Simulated occlusion. The prediction (blue) continues straight while the robot turns." style="width: 100%;"><figcaption style="font-size: 14px;">Simulated occlusion. The prediction (blue) continues straight while the robot turns.</figcaption></figure>
+</div>
+
 ## Tracking Behind an Obstacle
 
-In another sequence the robot drives behind a wall and is hidden for 51 frames. The filter predicts its position until it reappears. This sequence and video were made by my teammate Hania.
+In another sequence the robot drives behind a wall and is hidden for 51 frames. The filter predicts its position until it reappears. This sequence, its video and its figures were made by my teammate Hania.
 
 <video src="/_projects/stereo-robot-tracking/sequence2-occlusion.mp4" controls playsinline preload="metadata" style="width: 100%; border-radius: 8px;"></video>
+
+<div style="display: flex; flex-wrap: wrap; gap: 2%; row-gap: 20px; margin: 1em 0;">
+<figure style="width: 58%; margin: 0;"><img src="/_projects/stereo-robot-tracking/sequence2-tracking.png" alt="Position through the occlusion (blue area), with the uncertainty growing until the robot reappears." style="width: 100%;"><figcaption style="font-size: 14px;">Position through the occlusion (blue area), with the uncertainty growing until the robot reappears.</figcaption></figure>
+<figure style="width: 38%; margin: 0;"><img src="/_projects/stereo-robot-tracking/sequence2-map.png" alt="3D map of the obstacle and the trajectory." style="width: 100%;"><figcaption style="font-size: 14px;">3D map of the obstacle and the trajectory.</figcaption></figure>
+</div>
 
 ## Team and Code
 

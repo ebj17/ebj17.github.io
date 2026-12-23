@@ -20,7 +20,11 @@ skills:                        # pill tags shown under "Skills Used" — add or 
 
 # ── IMAGES ───────────────────────────────────────────────────────────────────
 main-image: /preview.png       # banner image at the top of the page (crop ratio 3:1)
-images_in_column: 2            # optional: how many gallery images appear in the right column (rest flow below)
+images_in_column: 3            # optional: how many gallery images appear in the right column (rest flow below)
+image_scales:                  # optional: width per gallery image in order (100% = fill container)
+  - 100%                       # gallery-1: predictions for each physics weight
+  - 100%                       # gallery-2: loss curves for each physics weight
+  - 75%                        # gallery-3: predicted flow around the cylinder
 
 # ── SPEC BOXES ───────────────────────────────────────────────────────────────
 objectives:                    # yellow box — what you set out to do
@@ -70,8 +74,12 @@ The largest weight has the lowest error beyond the data only because the network
 
 The network predicts the velocity potential from the equation and boundary conditions, and the flow paths follow from its gradient. This part was implemented by a teammate.
 
-<img src="/_projects/physics-informed-neural-networks/flow-trajectories.png" alt="Predicted and exact flow paths around a cylinder" style="width: 40%;">
-<img src="/_projects/physics-informed-neural-networks/flow-error.png" alt="Squared error of the predicted flow potential" style="width: 51%;">
+<div style="display: flex; flex-wrap: wrap; gap: 2%; row-gap: 20px; margin: 1em 0;">
+<figure style="width: 49%; margin: 0;"><img src="/_projects/physics-informed-neural-networks/flow-points.png" alt="Points where the equation and boundary conditions are enforced." style="width: 100%;"><figcaption style="font-size: 14px;">Points where the equation and boundary conditions are enforced.</figcaption></figure>
+<figure style="width: 49%; margin: 0;"><img src="/_projects/physics-informed-neural-networks/flow-losses.png" alt="Loss terms during L-BFGS training." style="width: 100%;"><figcaption style="font-size: 14px;">Loss terms during L-BFGS training.</figcaption></figure>
+<figure style="width: 43%; margin: 0;"><img src="/_projects/physics-informed-neural-networks/flow-potential.png" alt="Exact velocity potential." style="width: 100%;"><figcaption style="font-size: 14px;">Exact velocity potential.</figcaption></figure>
+<figure style="width: 55%; margin: 0;"><img src="/_projects/physics-informed-neural-networks/flow-error.png" alt="Squared error of the predicted potential." style="width: 100%;"><figcaption style="font-size: 14px;">Squared error of the predicted potential.</figcaption></figure>
+</div>
 
 ## Code
 
