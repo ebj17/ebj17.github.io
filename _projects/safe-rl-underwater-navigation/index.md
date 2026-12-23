@@ -66,8 +66,8 @@ limitations:                   # blue box — known constraints and future direc
 The same navigation task was trained with no safety term, with a soft penalty for getting close to obstacles, and with the HOCBF filter. The filter changes the action of the policy as little as possible while keeping the vehicle clear of every obstacle.
 
 <div class="figure-row">
-<figure style="--r: 1.70"><img src="/_projects/safe-rl-underwater-navigation/safety-levels.png" alt="Success and collision rate for the three safety levels"><figcaption>Success and collision rate for the three safety levels, over 100 episodes each.</figcaption></figure>
-<figure style="--r: 1.83"><img src="/_projects/safe-rl-underwater-navigation/water-current.png" alt="Collision rate in a water current"><figcaption>Collision rate in a 1 m/s water current, depending on what the filter knows about it.</figcaption></figure>
+<figure style="--r: 1.71"><img src="/_projects/safe-rl-underwater-navigation/safety-levels.png" alt="Success and collision rate for the three safety levels"><figcaption>Success and collision rate for the three safety levels, over 100 episodes each.</figcaption></figure>
+<figure style="--r: 1.84"><img src="/_projects/safe-rl-underwater-navigation/water-current.png" alt="Collision rate in a water current"><figcaption>Collision rate in a 1 m/s water current, depending on what the filter knows about it.</figcaption></figure>
 </div>
 
 ## Summer in Shanghai
