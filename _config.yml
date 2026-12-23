@@ -59,16 +59,21 @@ skills:
     - System Identification
     - State-Space Modelling
     - Motion Planning
+    - Control Barrier Functions
+    - State Estimation
   - category: Machine Learning
     tools:
     - Reinforcement Learning
+    - PyTorch
     - OpenCV
     - OpenPose
-    - PyTorch
     - TensorFlow
     - Gymnasium
+    - Point-Cloud Processing
     - Stable Baselines3
-    - PyBullet
+    - Soft Actor-Critic (SAC)
+    - PPO
+    - Reward Design
   - category: Embedded Systems & DSP
     tools:
     - Embedded Programming
@@ -76,6 +81,7 @@ skills:
     - Microcontroller Integration
     - Sensor Interfacing
     - Sensor Fusion
+    - Real-Time Systems
   - category: CAD
     tools:
     - Siemens NX
@@ -84,8 +90,13 @@ skills:
     - SolidWorks
   - category: Simulation
     tools:
+    - NVIDIA Isaac Sim
+    - Unity
+    - Digital Twins
+    - PyBullet
+    - Gazebo
     - CFD Analysis in Star-CCM+
-    - FEM Analysis in Ansys Workbench
+    - Ansys Workbench
   - category: Electrical
     tools:
     - KiCad
