@@ -1457,3 +1457,92 @@ footer p {
       
 }
 
+/* ===== PROJECT FIGURES — captions and even image rows ===== */
+.post-figure {
+    margin: 0;
+    align-self: center;
+    justify-self: center;
+    max-width: 100%;
+}
+
+.post-figure img,
+.post-figure video {
+    display: block;
+    width: 100%;
+}
+
+.post-view figcaption {
+    margin-top: 6px;
+    font-size: 14px; /* tuning: caption size */
+    line-height: 1.4;
+    color: var(--text-color);
+    opacity: 0.75;
+}
+
+/* A row of images with the same height. Each figure sets --r to its width divided by its height. */
+.figure-row {
+    display: flex;
+    gap: 20px; /* tuning: space between images in a row */
+    align-items: flex-start;
+    margin: 20px 0;
+}
+
+.figure-row > figure,
+.figure-row > .figure-stack {
+    flex: var(--r, 1) 1 0;
+    min-width: 0;
+    margin: 0;
+}
+
+.figure-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.figure-stack figure {
+    margin: 0;
+}
+
+.figure-row img,
+.figure-row video,
+.figure-single img,
+.figure-single video {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+
+/* One centred image. Set the width inline. */
+.figure-single {
+    margin: 20px auto;
+    max-width: 100%;
+}
+
+/* images_in_column: 0 — spec boxes in two columns, all images in the rows below */
+.post-columns-wide .post-columns-left {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 768px) {
+    .figure-row {
+        flex-direction: column;
+    }
+
+    .figure-row > figure,
+    .figure-row > .figure-stack {
+        flex: none;
+        width: 100%;
+    }
+
+    .figure-single {
+        width: 100% !important;
+    }
+
+    .post-columns-wide .post-columns-left {
+        grid-template-columns: 1fr;
+    }
+}

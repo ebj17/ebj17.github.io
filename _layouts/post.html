@@ -38,7 +38,7 @@ layout: wrapper
     </div>
 
     {% if page.objectives or page.outcomes or page.technical or page.limitations or gallery_images.size > 0 %}
-    <div class="post-columns">
+    <div class="post-columns{% if images_in_column == 0 %} post-columns-wide{% endif %}">
 
         <div class="post-columns-left">
             {% if page.objectives %}
@@ -86,17 +86,21 @@ layout: wrapper
             {% endif %}
         </div>
 
+        {% unless images_in_column == 0 %}
         <div class="post-columns-right">
             {% if gallery_images.size > 0 %}
                 {% for img in gallery_images %}
                     {% if forloop.index <= images_in_column %}
                     {% assign _i = forloop.index0 %}
                     {% assign img_scale = page.image_scales[_i] | default: "100%" %}
-                    {% if img.extname == ".mp4" or img.extname == ".webm" or img.extname == ".mov" %}
-                    <video src="{{ img.path }}" controls playsinline style="width: {{ img_scale }}"></video>
-                    {% else %}
-                    <img src="{{ img.path }}" alt="{{ page.title }} image {{ forloop.index }}" style="width: {{ img_scale }}">
-                    {% endif %}
+                    <figure class="post-figure" style="width: {{ img_scale }}">
+                        {% if img.extname == ".mp4" or img.extname == ".webm" or img.extname == ".mov" %}
+                        <video src="{{ img.path }}" controls playsinline></video>
+                        {% else %}
+                        <img src="{{ img.path }}" alt="{{ page.image_captions[_i] | default: page.title | escape }}">
+                        {% endif %}
+                        {% if page.image_captions[_i] %}<figcaption>{{ page.image_captions[_i] }}</figcaption>{% endif %}
+                    </figure>
                     {% endif %}
                 {% endfor %}
             {% else %}
@@ -106,6 +110,7 @@ layout: wrapper
             </div>
             {% endif %}
         </div>
+        {% endunless %}
 
     </div>
     {% endif %}
@@ -117,11 +122,14 @@ layout: wrapper
             {% if forloop.index > images_in_column %}
             {% assign _i = forloop.index0 %}
             {% assign img_scale = page.image_scales[_i] | default: "100%" %}
-            {% if img.extname == ".mp4" or img.extname == ".webm" or img.extname == ".mov" %}
-            <video src="{{ img.path }}" controls playsinline style="width: {{ img_scale }}"></video>
-            {% else %}
-            <img src="{{ img.path }}" alt="{{ page.title }} image {{ forloop.index }}" style="width: {{ img_scale }}">
-            {% endif %}
+            <figure class="post-figure" style="width: {{ img_scale }}">
+                {% if img.extname == ".mp4" or img.extname == ".webm" or img.extname == ".mov" %}
+                <video src="{{ img.path }}" controls playsinline></video>
+                {% else %}
+                <img src="{{ img.path }}" alt="{{ page.image_captions[_i] | default: page.title | escape }}">
+                {% endif %}
+                {% if page.image_captions[_i] %}<figcaption>{{ page.image_captions[_i] }}</figcaption>{% endif %}
+            </figure>
             {% endif %}
         {% endfor %}
     </div>

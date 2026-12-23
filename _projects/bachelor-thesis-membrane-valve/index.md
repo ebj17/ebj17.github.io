@@ -25,11 +25,13 @@ main-image: /preview.png       # banner image at the top of the page (crop ratio
 # image-position: center 50%  # optional: shift the banner crop, e.g. "center 30%"
 # main-image-scale: 1          # optional: zoom the banner image, e.g. 1.2 zooms in
 main-image-ratio: "1034/240"   # optional: override banner aspect ratio, default 3/1
-# images_in_column: 2         # optional: how many gallery images appear in the right column (rest flow below)
-# images_below_per_row: 2     # optional: columns in the below grid (default 2)
-# image_scales:               # optional: width per gallery image in order (100% = fill container)
-#   - 100%                    # gallery-1
-#   - 100%                    # gallery-2
+images_in_column: 5            # how many gallery images appear in the right column (0 = no image column, boxes side by side)
+image_captions:                # caption per gallery image in order
+  - "Data acquisition setup with microcontroller, external ADC and load cell."
+  - "CFD simulation of the flow velocity through the valve in Star-CCM+."
+  - "CFD mesh around the valve at two closing positions."
+  - "Measured frequency response of the actuator and the fitted model."
+  - "Valve flow coefficient against closing position, for inlet pressures from 10 to 30 kPa."
 
 # ── SPEC BOXES ───────────────────────────────────────────────────────────────
 objectives:                    # yellow box — what you set out to do

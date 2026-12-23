@@ -23,11 +23,7 @@ main-image: /preview.png       # banner image at the top of the page (crop ratio
 # image-position: center 50%  # optional: shift the banner crop, e.g. "center 30%"
 # main-image-scale: 1          # optional: zoom the banner image, e.g. 1.2 zooms in
 # main-image-ratio: 3/1        # optional: override banner aspect ratio, default 3/1
-# images_in_column: 2         # optional: how many gallery images appear in the right column (rest flow below)
-# images_below_per_row: 2     # optional: columns in the below grid (default 2)
-# image_scales:               # optional: width per gallery image in order (100% = fill container)
-#   - 100%                    # gallery-1
-#   - 100%                    # gallery-2
+images_in_column: 0            # how many gallery images appear in the right column (0 = no image column, boxes side by side)
 
 # ── SPEC BOXES ───────────────────────────────────────────────────────────────
 objectives:                    # yellow box — what you set out to do
@@ -55,8 +51,6 @@ limitations:                   # blue box — known constraints and future direc
 # this project folder — they appear automatically in order, no edits needed here.
 ---
 
-<!-- ── WRITTEN CONTENT ──────────────────────────────────────────────────────
-     Everything below renders as the body section under the spec boxes.
-     Supports full markdown: ## headings, **bold**, - lists, ![img](path), etc.
-     Leave blank if you don't need a written section.
-─────────────────────────────────────────────────────────────────────────── -->
+## Simulation
+
+<figure class="figure-single" style="width: 70%"><img src="/_projects/robot-manipulator-stomp/stomp-path.png" alt="The manipulator and the obstacle at the first iteration of the optimisation."><figcaption>The manipulator and the obstacle at the first iteration of the optimisation.</figcaption></figure>

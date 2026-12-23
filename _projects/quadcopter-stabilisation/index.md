@@ -25,11 +25,12 @@ main-image: /preview.png       # banner image at the top of the page (crop ratio
 image-position: center 60%     # shifts the banner crop vertically — e.g. "center 40%" moves it up
 main-image-scale: 0.9          # optional: zoom the banner image, e.g. 1.2 zooms in
 # main-image-ratio: 3/1        # optional: override banner aspect ratio, default 3/1
-# images_in_column: 2         # optional: how many gallery images appear in the right column (rest flow below)
-# images_below_per_row: 2     # optional: columns in the below grid (default 2)
-image_scales:               # optional: width per gallery image in order (100% = fill container)
-   - 70%                    # gallery-1
-#   - 100%                    # gallery-2
+images_in_column: 4            # how many gallery images appear in the right column (0 = no image column, boxes side by side)
+image_captions:                # caption per gallery image in order
+  - "Assembled quadcopter mounted for testing."
+  - "Frame design with holders for the sensors and battery."
+  - "Raw sensor signals (left) and Kalman filter output (right)."
+  - "Measured motor thrust and torque with the fitted curves."
 
 # ── SPEC BOXES ───────────────────────────────────────────────────────────────
 objectives:                    # yellow box — what you set out to do
@@ -62,8 +63,10 @@ limitations:                   # blue box — known constraints and future direc
 # this project folder — they appear automatically in order, no edits needed here.
 ---
 
-<!-- ── WRITTEN CONTENT ──────────────────────────────────────────────────────
-     Everything below renders as the body section under the spec boxes.
-     Supports full markdown: ## headings, **bold**, - lists, ![img](path), etc.
-     Leave blank if you don't need a written section.
-─────────────────────────────────────────────────────────────────────────── -->
+## Simulation Model
+
+<figure class="figure-single" style="width: 100%"><img src="/_projects/quadcopter-stabilisation/airframe-model.png" alt="Airframe block in Simulink with nonlinear dynamics, gyroscopic torque and disturbances."><figcaption>Airframe block in Simulink with nonlinear dynamics, gyroscopic torque and disturbances.</figcaption></figure>
+<div class="figure-row">
+<figure style="--r: 3.94"><img src="/_projects/quadcopter-stabilisation/simulation-3d.png" alt="3D visualisation of the simulated flight."><figcaption>3D visualisation of the simulated flight.</figcaption></figure>
+<figure style="--r: 4.10"><img src="/_projects/quadcopter-stabilisation/sensor-noise-model.png" alt="Sensor noise model."><figcaption>Sensor noise model.</figcaption></figure>
+</div>

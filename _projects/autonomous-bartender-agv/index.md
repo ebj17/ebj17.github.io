@@ -1,5 +1,6 @@
 ---
 layout: post
+order: 1.2
 
 # ── TITLE & DESCRIPTION ──────────────────────────────────────────────────────
 title: Autonomous Bartender AGV   # h1 shown at the top of the page
@@ -26,11 +27,17 @@ main-image: /preview.png       # banner image at the top of the page (crop ratio
 # image-position: center 50%  # optional: shift the banner crop, e.g. "center 30%"
 # main-image-scale: 1          # optional: zoom the banner image, e.g. 1.2 zooms in
 # main-image-ratio: 3/1        # optional: override banner aspect ratio, default 3/1
-images_in_column: 4         # optional: how many gallery images appear in the right column (rest flow below)
-# images_below_per_row: 2     # optional: columns in the below grid (default 2)
-image_scales:               # optional: width per gallery image in order (100% = fill container)
-   - 100%                    # gallery-1
-   - 50%                    # gallery-2
+images_in_column: 4            # how many gallery images appear in the right column (0 = no image column, boxes side by side)
+image_scales:                  # width per gallery image in order (100% = fill container)
+  - 100%
+  - 45%
+  - 100%
+  - 100%
+image_captions:                # caption per gallery image in order
+  - "Chassis with the 3D-printed tracks and wheels."
+  - "Early track and chassis assembly."
+  - "Sprocket design in CAD and the printed part on the track."
+  - "Assembled robot with ultrasonic sensors, electronics and cup holder."
 
 # ── SPEC BOXES ───────────────────────────────────────────────────────────────
 objectives:                    # yellow box — what you set out to do
@@ -59,8 +66,13 @@ limitations:                   # blue box — known constraints and future direc
 # this project folder — they appear automatically in order, no edits needed here.
 ---
 
-<!-- ── WRITTEN CONTENT ──────────────────────────────────────────────────────
-     Everything below renders as the body section under the spec boxes.
-     Supports full markdown: ## headings, **bold**, - lists, ![img](path), etc.
-     Leave blank if you don't need a written section.
-─────────────────────────────────────────────────────────────────────────── -->
+## Mechanical Design
+
+<div class="figure-row">
+<figure style="--r: 1.59"><img src="/_projects/autonomous-bartender-agv/exploded-view.png" alt="Exploded view of the full assembly."><figcaption>Exploded view of the full assembly.</figcaption></figure>
+<figure style="--r: 1.44"><img src="/_projects/autonomous-bartender-agv/front-drawing.png" alt="Technical drawing of the front sensor holder."><figcaption>Technical drawing of the front sensor holder.</figcaption></figure>
+</div>
+
+## Control Logic
+
+<figure class="figure-single" style="width: 58%"><img src="/_projects/autonomous-bartender-agv/flowchart.png" alt="From drink placement to delivery, including obstacle avoidance and speed correction between the two tracks."><figcaption>From drink placement to delivery, including obstacle avoidance and speed correction between the two tracks.</figcaption></figure>

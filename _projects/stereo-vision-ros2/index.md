@@ -27,13 +27,12 @@ main-image: /preview.png       # banner image at the top of the page (crop ratio
 # image-position: center 50%  # optional: shift the banner crop, e.g. "center 30%"
 # main-image-scale: 1          # optional: zoom the banner image, e.g. 1.2 zooms in
 # main-image-ratio: 3/1        # optional: override banner aspect ratio, default 3/1
-images_in_column: 4          # optional: how many gallery images appear in the right column (rest flow below)
-# images_below_per_row: 2     # optional: columns in the below grid (default 2)
-# image_scales:               # optional: width per gallery image in order (100% = fill container)
-#   - 100%                    # gallery-1
-#   - 100%                    # gallery-2
-#   - 100%                    # gallery-3
-#   - 100%                    # gallery-4
+images_in_column: 4            # how many gallery images appear in the right column (0 = no image column, boxes side by side)
+image_captions:                # caption per gallery image in order
+  - "Left camera stream of the surgical footage in ROS2."
+  - "SGBM depth map on the surgical footage, noisy on low-texture tissue."
+  - "The same SGBM pipeline on a KITTI street scene."
+  - "RAFT-Stereo result on the same surgical frame."
 
 # ── SPEC BOXES ───────────────────────────────────────────────────────────────
 objectives:                    # yellow box — what you set out to do

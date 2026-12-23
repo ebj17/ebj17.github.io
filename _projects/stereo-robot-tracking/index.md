@@ -21,14 +21,17 @@ skills:                        # pill tags shown under "Skills Used" — add or 
 
 # ── IMAGES ───────────────────────────────────────────────────────────────────
 main-image: /preview.png       # banner image at the top of the page (crop ratio 3:1)
-images_in_column: 4            # optional: how many gallery images appear in the right column (rest flow below)
-images_below_per_row: 1        # optional: columns in the below grid (default 2)
-image_scales:                  # optional: width per gallery image in order (100% = fill container)
-  - 100%                       # gallery-1: detections and masks
-  - 65%                        # gallery-2: top-down trajectory
-  - 100%                       # gallery-3: uncertainty during the simulated occlusion
-  - 100%                       # gallery-4: 3D map of the scene and trajectory
-  - 100%                       # gallery-5: template matching comparison
+images_in_column: 4            # how many gallery images appear in the right column (0 = no image column, boxes side by side)
+image_scales:                  # width per gallery image in order (100% = fill container)
+  - 100%
+  - 65%
+  - 100%
+  - 100%
+image_captions:                # caption per gallery image in order
+  - "Detected robot and foreground mask in five frames around the loop."
+  - "Top-down trajectory. The path is closer to a rounded rectangle than to the fitted circle."
+  - "Sideways position with the uncertainty growing during the simulated occlusion."
+  - "3D map of the scene and the trajectory."
 
 # ── SPEC BOXES ───────────────────────────────────────────────────────────────
 objectives:                    # yellow box — what you set out to do
@@ -64,18 +67,19 @@ limitations:                   # blue box — known constraints and future direc
 
 ## From Stereo Images to 3D
 
-<div style="display: flex; flex-wrap: wrap; gap: 2%; row-gap: 20px; margin: 1em 0;">
-<figure style="width: 100%; margin: 0;"><img src="/_projects/stereo-robot-tracking/rectified-pair.png" alt="Rectified stereo pair. Matching points lie on the same image row." style="width: 100%;"><figcaption style="font-size: 14px;">Rectified stereo pair. Matching points lie on the same image row.</figcaption></figure>
-<figure style="width: 100%; margin: 0;"><img src="/_projects/stereo-robot-tracking/disparity.png" alt="Left image and StereoBM disparity. Closer surfaces have a larger disparity." style="width: 100%;"><figcaption style="font-size: 14px;">Left image and StereoBM disparity. Closer surfaces have a larger disparity.</figcaption></figure>
-<figure style="width: 55%; margin: 0;"><img src="/_projects/stereo-robot-tracking/background-model.png" alt="Empty scene from the median of 50 frames." style="width: 100%;"><figcaption style="font-size: 14px;">Empty scene from the median of 50 frames.</figcaption></figure>
-<figure style="width: 40%; margin: 0;"><img src="/_projects/stereo-robot-tracking/pointcloud-topdown.png" alt="Top-down view of the reconstructed scene." style="width: 100%;"><figcaption style="font-size: 14px;">Top-down view of the reconstructed scene.</figcaption></figure>
+<figure class="figure-single" style="width: 100%"><img src="/_projects/stereo-robot-tracking/rectified-pair.png" alt="Rectified stereo pair. Matching points lie on the same image row."><figcaption>Rectified stereo pair. Matching points lie on the same image row.</figcaption></figure>
+<figure class="figure-single" style="width: 100%"><img src="/_projects/stereo-robot-tracking/disparity.png" alt="Left image and StereoBM disparity. Closer surfaces have a larger disparity."><figcaption>Left image and StereoBM disparity. Closer surfaces have a larger disparity.</figcaption></figure>
+<div class="figure-row">
+<figure style="--r: 1.65"><img src="/_projects/stereo-robot-tracking/background-model.png" alt="Empty scene from the median of 50 frames."><figcaption>Empty scene from the median of 50 frames.</figcaption></figure>
+<figure style="--r: 0.98"><img src="/_projects/stereo-robot-tracking/pointcloud-topdown.png" alt="Top-down view of the reconstructed scene."><figcaption>Top-down view of the reconstructed scene.</figcaption></figure>
 </div>
 
 ## Tracking the Loop
 
-<div style="display: flex; flex-wrap: wrap; gap: 2%; row-gap: 20px; margin: 1em 0;">
-<figure style="width: 62%; margin: 0;"><img src="/_projects/stereo-robot-tracking/tracking-over-time.png" alt="Sideways position and depth for every frame, measured and filtered." style="width: 100%;"><figcaption style="font-size: 14px;">Sideways position and depth for every frame, measured and filtered.</figcaption></figure>
-<figure style="width: 34%; margin: 0;"><img src="/_projects/stereo-robot-tracking/occlusion-topdown.png" alt="Simulated occlusion. The prediction (blue) continues straight while the robot turns." style="width: 100%;"><figcaption style="font-size: 14px;">Simulated occlusion. The prediction (blue) continues straight while the robot turns.</figcaption></figure>
+<figure class="figure-single" style="width: 100%"><img src="/_projects/stereo-robot-tracking/template-matching.png" alt="Template matching for comparison. It only finds the robot in the frame the template was cut from."><figcaption>Template matching for comparison. It only finds the robot in the frame the template was cut from.</figcaption></figure>
+<div class="figure-row">
+<figure style="--r: 1.71"><img src="/_projects/stereo-robot-tracking/tracking-over-time.png" alt="Sideways position and depth for every frame, measured and filtered."><figcaption>Sideways position and depth for every frame, measured and filtered.</figcaption></figure>
+<figure style="--r: 0.72"><img src="/_projects/stereo-robot-tracking/occlusion-topdown.png" alt="Simulated occlusion. The prediction (blue) continues straight while the robot turns."><figcaption>Simulated occlusion. The prediction (blue) continues straight while the robot turns.</figcaption></figure>
 </div>
 
 ## Tracking Behind an Obstacle
@@ -84,9 +88,9 @@ In another sequence the robot drives behind a wall and is hidden for 51 frames. 
 
 <video src="/_projects/stereo-robot-tracking/sequence2-occlusion.mp4" controls playsinline preload="metadata" style="width: 100%; border-radius: 8px;"></video>
 
-<div style="display: flex; flex-wrap: wrap; gap: 2%; row-gap: 20px; margin: 1em 0;">
-<figure style="width: 58%; margin: 0;"><img src="/_projects/stereo-robot-tracking/sequence2-tracking.png" alt="Position through the occlusion (blue area), with the uncertainty growing until the robot reappears." style="width: 100%;"><figcaption style="font-size: 14px;">Position through the occlusion (blue area), with the uncertainty growing until the robot reappears.</figcaption></figure>
-<figure style="width: 38%; margin: 0;"><img src="/_projects/stereo-robot-tracking/sequence2-map.png" alt="3D map of the obstacle and the trajectory." style="width: 100%;"><figcaption style="font-size: 14px;">3D map of the obstacle and the trajectory.</figcaption></figure>
+<div class="figure-row">
+<figure style="--r: 2.00"><img src="/_projects/stereo-robot-tracking/sequence2-tracking.png" alt="Position through the occlusion (blue area), with the uncertainty growing until the robot reappears."><figcaption>Position through the occlusion (blue area), with the uncertainty growing until the robot reappears.</figcaption></figure>
+<figure style="--r: 1.38"><img src="/_projects/stereo-robot-tracking/sequence2-map.png" alt="3D map of the obstacle and the trajectory."><figcaption>3D map of the obstacle and the trajectory.</figcaption></figure>
 </div>
 
 ## Team and Code
